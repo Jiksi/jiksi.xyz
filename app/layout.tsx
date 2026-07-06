@@ -2,8 +2,7 @@ import "./globals.css";
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import { ViewTransitions } from "next-view-transitions";
-import Header from "@/components/layout/header";
-import Footer from "@/components/layout/footer";
+import LayoutWrapper from "@/components/layout/layout-wrapper";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -47,13 +46,9 @@ export default function RootLayout({
               <feColorMatrix type="saturate" values="0" />
             </filter>
           </svg>
-          <div className="min-h-svh flex flex-col justify-between p-[0_2rem_2rem_2rem] bg-white text-gray-900">
-            <Header />
-            <main className="max-w-[60ch] grow mx-auto w-full space-y-6 pt-6">
-              {children}
-            </main>
-            <Footer />
-          </div>
+          <LayoutWrapper>
+            {children}
+          </LayoutWrapper>
         </body>
       </html>
     </ViewTransitions>
