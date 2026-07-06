@@ -21,8 +21,8 @@ export default async function HomePage() {
       <NameTransition />
 
       <p>
-        I'm a software engineer with {yearsOfExperience} years of experience,
-        based in&nbsp;
+        I'm a software engineer with {yearsOfExperience}&nbsp;years of
+        experience, based in&nbsp;
         <a
           href="https://maps.app.goo.gl/jT3pXEEWBJ3W9VyCA"
           target="_blank"
