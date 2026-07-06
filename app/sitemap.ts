@@ -45,7 +45,7 @@ export default async function sitemap() {
     lastModified: new Date().toISOString(),
   }));
 
-  const routes = ["", "/about"].map((route) => ({
+  const routes = ["", "/about", "/linktree"].map((route) => ({
     url: `${SITE_URL}${route}`,
     lastModified: new Date().toISOString(),
   }));
