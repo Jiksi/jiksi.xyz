@@ -17,7 +17,10 @@ export default async function BlogsPage() {
   return (
     <>
       <NameTransition />
-      <p>Putting my thoughts into long-form articles.</p>
+      <p>
+        Putting my thoughts into long-form articles. The shorter ones are
+        in&nbsp;<Link href="/notes">Notes</Link>.
+      </p>
       {posts.length > 0 ? (
         <ul>
           {posts.map((post) => (

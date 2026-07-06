@@ -19,7 +19,7 @@ export default async function NotesPage() {
       <NameTransition />
       <p>
         A collection of quick notes, code snippets, and random tech thoughts
-        that are too short for a blog post.
+        that are too short for a <Link href="/blogs">blog post</Link>.
       </p>
       {notes.length > 0 ? (
         <ul>
