@@ -1,4 +1,4 @@
-name: Deploy to Homeserver
+name: Deploy
 
 on:
   push:
@@ -7,18 +7,29 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: deploy-homeserver
+  group: deploy-prod
   cancel-in-progress: false
 
 jobs:
   deploy:
-    runs-on: self-hosted
+    runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
+      - name: Connect to network
+        uses: tailscale/github-action@v3
+        with:
+          authkey: ${{ secrets.TS_AUTHKEY }}
 
-      - name: Build and restart containers
-        run: docker-compose up -d --build --remove-orphans
-
-      - name: Prune unused Docker images
-        run: docker image prune -f
+      - name: Deploy via SSH
+        env:
+          HOST: ${{ secrets.SSH_HOST }}
+          USER: ${{ secrets.SSH_USER }}
+          DIR: ${{ secrets.APP_DIR }}
+        run: |
+          ssh -q -o StrictHostKeyChecking=no -o ConnectTimeout=15 "${USER}@${HOST}" "
+            set -e
+            cd '${DIR}'
+            git -c safe.directory='${DIR}' pull -q --ff-only origin main
+            docker build --memory=1800m -t jiksi-xyz:latest .
+            docker-compose up -d --no-build --remove-orphans
+            docker image prune -f
+          "
