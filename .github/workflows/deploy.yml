@@ -13,6 +13,7 @@ concurrency:
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - name: Connect to network
         uses: tailscale/github-action@v3
@@ -25,7 +26,7 @@ jobs:
           USER: ${{ secrets.SSH_USER }}
           DIR: ${{ secrets.APP_DIR }}
         run: |
-          ssh -q -o StrictHostKeyChecking=no -o ConnectTimeout=15 "${USER}@${HOST}" "
+          ssh -o BatchMode=yes -o StrictHostKeyChecking=no -o ConnectTimeout=15 -o ServerAliveInterval=15 -o ServerAliveCountMax=3 "${USER}@${HOST}" "
             set -e
             cd '${DIR}'
             git -c safe.directory='${DIR}' pull -q --ff-only origin main
